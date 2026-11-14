@@ -1,390 +1,393 @@
-# Mid-progress report plan: learn the concepts, then write the report
+# Mid-progress report plan: OCaml evaluation, types, and tail calls
 
-Prepare a 2–3 page report for CSEN 171. Use this longer document as a teaching guide. Select the most useful explanations for your final report.
+Prepare a 2–3 page report for CSEN 171. Use this longer document as a teaching guide. Select the examples that best explain your team's progress.
 
-The implementation plan is in [OCAML_GPT_RESEARCH.md](OCAML_GPT_RESEARCH.md). This guide explains the report requirements and the work that supports them.
+The implementation plan is in [OCAML_GPT_RESEARCH.md](OCAML_GPT_RESEARCH.md). The project remains a port of Karpathy's small GPT tutorial to OCaml.
 
-**Start with the purpose of the report.**
+**Use the team's selected outline.**
 
-A mid-progress report explains your current understanding and your next steps. The assignment asks for one small working example. You can meet that requirement before you finish the language model.
+Your team selected three language features. Explain evaluation strategy, nominal and structural typing, and tail-call elimination. Use Fibonacci for the main code demonstration.
 
-Your reader should understand four things. Your team chose OCaml. Your team can explain several language features. Your team can show a small program that runs. Your team knows what work remains.
+The tokenizer and GPT model belong in remaining work until the team implements them. The assignment requires one small working example. That example can demonstrate a language feature before the model works.
 
-Separate research from execution. Reading a library's documentation establishes what the library offers. Running your own program establishes what your team can demonstrate.
+This document contains proposed examples and expected behavior. It does not establish that the team ran these examples. Replace expected behavior with actual evidence after execution.
 
-Our project research examined the tutorial, OCaml library interfaces, and an existing OCaml model example. That research did not establish a successful tokenizer run or model training run. Add execution results when the team collects them.
-
-**Understand the project before you describe it.**
-
-A language model predicts the next token from earlier tokens. A token is one unit of text. In our first implementation, each token represents one character.
-
-For example, the model can receive the characters in "hell". It assigns probabilities to possible next characters. After training on suitable text, it may assign a high probability to "o".
-
-A probability describes how likely the model considers an outcome. It does not guarantee the next character. During generation, the program selects a character from the predicted probabilities. The program adds that character to the text and repeats the process.
-
-Training changes the model's weights. Weights are numerical values that control the model's predictions. The training program compares predictions with known next characters. It then changes the weights to reduce prediction error.
-
-We plan to port Karpathy's GPT tutorial to OCaml. A port expresses an existing program in another language. Our team will write the model structure, text preparation, and training workflow in OCaml.
-
-A numerical library will supply tensor operations and automatic differentiation. A tensor is an array of numbers with one or more dimensions. Automatic differentiation computes gradients from the model's operations. Gradients describe how small weight changes affect the prediction error.
-
-This division of work lets the team study OCaml while using existing numerical tools. Credit [Karpathy's tutorial](https://github.com/karpathy/ng-video-lecture/blob/master/gpt.py) and any source code you adapt.
-
-Possible project wording:
-
-> We study OCaml through a port of Karpathy's small GPT tutorial. Our first milestone is a character tokenizer. We plan to use Torch bindings for numerical operations and automatic differentiation.
-
-Use this wording only while it matches your progress. Replace the milestone sentence after the tokenizer runs.
-
-**Prepare a small working example first.**
-
-Build a character tokenizer. A tokenizer converts text into token IDs. A token ID is an integer that identifies a token. The model uses these integers to select numerical representations of characters.
-
-The tokenizer does not learn grammar or predict text. It establishes a consistent mapping between characters and integers. The language model learns relationships between those tokens later.
-
-Use "hello" for the first example. This short input makes every step easy to inspect.
-
-**Step 1: Build the vocabulary.**
-
-A vocabulary contains the distinct tokens that the tokenizer recognizes. The input "hello" contains four distinct characters: "h", "e", "l", and "o". The character "l" occurs twice, but it needs only one ID.
-
-Sort the distinct characters. Assign IDs from zero.
-
-| Character | Token ID |
-| --- | --- |
-| e | 0 |
-| h | 1 |
-| l | 2 |
-| o | 3 |
-
-Sorting makes the assignment repeatable for the same vocabulary. Keep this mapping unchanged while you use the tokenizer. An ID identifies a character, not its importance or meaning.
-
-**Step 2: Encode the text.**
-
-Encoding replaces each character with its token ID. Preserve the original character order.
-
-| Position | Input character | Token ID |
+| Assignment requirement | Planned content | Evidence to prepare |
 | --- | --- | --- |
-| 1 | h | 1 |
-| 2 | e | 0 |
-| 3 | l | 2 |
-| 4 | l | 2 |
-| 5 | o | 3 |
+| Language overview | OCaml and its main programming paradigms | A short introduction |
+| PL concepts and features | Evaluation, typing, and tail-call elimination | Definitions and small examples |
+| Connection to class | OCaml evaluation compared with Haskell | A pair of expressions with explained behavior |
+| Code progress | Fibonacci and recursive stack use | Source code, commands, and actual output |
+| Lessons learned | What the team understands from this work | Observations from implementation and study |
+| Remaining work | Character tokenizer and small GPT port | Tasks with clear completion conditions |
 
-For this mapping, the expected encoding of "hello" is `[1; 0; 2; 2; 3]`. This is a worked example, not a recorded program result.
+**First, describe the language and project.**
 
-OCaml uses semicolons between list elements. The semicolons belong to the code syntax.
+OCaml supports functional, imperative, and object-oriented programming. Functional programming builds computations from functions and values. Imperative programming uses operations that change state. Object-oriented programming groups behavior into objects.
 
-**Step 3: Decode the IDs.**
+OCaml checks types before execution. It can infer many types from the code. A programmer does not need to write every type annotation.
 
-Decoding replaces each ID with its character. For example, ID 1 becomes "h", and ID 0 becomes "e". Join the resulting characters in order. The decoded text should be "hello".
+Our project uses OCaml to implement a small language model. A language model predicts the next token from earlier tokens. A token is one unit of text. The first version can use one character per token.
 
-**Step 4: Check the round trip.**
+We plan to adapt [Karpathy's GPT tutorial](https://github.com/karpathy/ng-video-lecture/blob/master/gpt.py). Numerical libraries can provide tensor operations and automatic differentiation. A tensor is an array with one or more dimensions. Automatic differentiation computes gradients that training uses to change model weights.
 
-A round trip encodes text and then decodes the result. The result should equal the original text:
+The mid-progress report should focus on OCaml. Explain how the project gives your team opportunities to study the language. Credit the tutorial and any adapted code.
+
+Suggested length: 80–110 words.
+
+**Feature 1: explain when a function evaluates its arguments.**
+
+OCaml ordinarily uses call-by-value. It evaluates argument expressions before the function uses their values. This behavior is also called strict evaluation.
+
+Consider this example:
 
 ```ocaml
-decode (encode "hello") = "hello"
+let first x y = x
+
+(* Evaluating this expression raises Division_by_zero. *)
+let example = first 7 (1 / 0)
 ```
 
-This expression states the property to check. It does not establish that the functions already exist or that the check passed.
+The function returns its first argument. Its body does not need the second argument. However, OCaml evaluates the division while preparing the call.
 
-Also check an empty input and repeated characters. For this vocabulary, "llll" should encode as four copies of ID 2.
+Strict evaluation does not specify the order between arguments. OCaml does not guarantee that argument evaluation proceeds from left to right. The [OCaml language manual](https://ocaml.org/manual/5.4/expr.html) specifies this distinction.
 
-**Step 5: Define what happens with unknown input.**
+Haskell has non-strict semantics. Its usual evaluation method is call-by-need, also called lazy evaluation. It delays a computation until the program needs its value.
 
-The vocabulary above does not contain "p". Encoding "help" therefore needs an explicit response.
+```haskell
+first x y = x
 
-For this small example, report an error for an unknown character. Explain that behavior in the report. Do not silently assign a different character's ID.
-
-Use ASCII text for the first demonstration. ASCII includes basic English letters, digits, and punctuation. Each ASCII character occupies one byte in an OCaml string.
-
-A byte stores eight bits. OCaml indexes strings by byte position. Some Unicode characters, including many emoji, occupy several bytes. State the ASCII limit so the example does not imply general Unicode character support. See the [OCaml String documentation](https://ocaml.org/manual/5.4/api/String.html).
-
-**Step 6: Run the program and collect evidence.**
-
-1. Save the tokenizer source file.
-2. Build the program with the team's OCaml tools.
-3. Run the program.
-4. Record the exact build and run commands.
-5. Capture the actual terminal output.
-6. Check the original text against the decoded text.
-
-Include the input, token IDs, decoded text, and round-trip result in the output. Preserve the real output for the report.
-
-Use approximately 15–25 lines of relevant code in the report. Include a short explanation of the code. Add a readable output excerpt or a tightly cropped screenshot.
-
-The tokenizer example is complete when it runs and passes its stated checks. A code listing alone does not demonstrate execution.
-
-**Use the example to teach three OCaml features.**
-
-A feature section should explain an idea, illustrate it, and connect it to the project. Naming a feature does not explain what the reader gains from it.
-
-The snippets below explain possible designs. They do not represent recorded runs of the team's tokenizer. Use your actual implementation and output in the submitted report.
-
-**Feature 1: Higher-order functions.**
-
-A function accepts inputs and produces a result. A higher-order function accepts another function or returns a function.
-
-OCaml's `List.map` accepts a function and a list. It applies that function to each list element. It returns a new list in the same order.
-
-Consider this small example:
-
-```ocaml
-let add_one x = x + 1
-let result = List.map add_one [1; 2; 3]
+-- Evaluating this expression produces 7.
+example = first 7 (1 `div` 0)
 ```
 
-The function `add_one` receives one integer. It returns that integer plus one. The expected value of `result` is `[2; 3; 4]`.
+The Haskell function does not need its second argument. Therefore, this example can return 7 without evaluating the division. Cite the [Haskell language report](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html) for non-strict semantics.
 
-The same pattern can encode characters. First define a function that maps one character to one token ID:
+Use "call-by-need" in the report. "Call by read" is not the intended term.
+
+Evaluation strategy and purity describe different properties. Evaluation strategy concerns when computations occur. Purity concerns whether a function depends on, or changes, observable state.
+
+OCaml allows mutation, but many OCaml functions are pure. A pure function gives the same result for the same input. OCaml's support for mutation does not make every function unpredictable.
+
+Use this feature for the required connection to Haskell. You can explain the comparison without building a second large program.
+
+**Feature 2: explain nominal and structural typing.**
+
+A type describes the values that an expression can produce or accept. A type checker rejects incompatible uses before the program runs.
+
+Nominal typing uses the identity of a declared type. For example, these two variant declarations create distinct types:
 
 ```ocaml
-let id_of_char = function
-  | 'e' -> 0
-  | 'h' -> 1
-  | 'l' -> 2
-  | 'o' -> 3
-  | _ -> invalid_arg "Unknown character"
+type token_id = Token_id of int
+type position = Position of int
+
+let token_number (Token_id n) = n
 ```
 
-Single quotes mark a character, such as `'h'`. Double quotes mark a string, such as `"hello"`. Each branch specifies the result for one character. The final branch raises an error for other characters.
+Both types contain an integer. Their meanings differ. A token ID identifies a token. A position identifies a location in a sequence.
 
-This syntax uses pattern matching. Pattern matching selects a branch from the input's value or structure. You can mention it as a supporting feature.
+The expression `token_number (Token_id 3)` is valid. The expression `token_number (Position 3)` causes a type error. This distinction can prevent accidental exchanges between different kinds of integers.
 
-Next, apply the function to a list of characters:
+Not every new type name creates a distinct type. A type alias gives another name to an existing type:
 
 ```ocaml
-List.map id_of_char ['h'; 'e'; 'l'; 'l'; 'o']
+type token_alias = token_id
 ```
 
-The expected result is `[1; 0; 2; 2; 3]`. The mapping function describes one conversion. `List.map` applies that conversion throughout the list.
+Here, `token_alias` and `token_id` refer to the same type. The [OCaml type definition reference](https://ocaml.org/manual/5.4/typedecl.html) distinguishes type declarations from type abbreviations.
 
-For the report, explain how your actual encoder performs this transformation. Later, the model can also combine smaller functions into a larger computation. See [OCaml's higher-order function guide](https://ocaml.org/docs/higher-order-functions).
-
-**Feature 2: Static typing and type inference.**
-
-A type describes the kind of value an expression represents. Examples include `int`, `char`, and `string`.
-
-Static typing checks whether program operations use compatible types before execution. Type inference means the compiler determines many types without explicit annotations. The compiler translates and checks the source program.
-
-In the earlier example, integer addition requires an integer input. OCaml can therefore infer this type:
+Structural typing uses the structure that a value provides. OCaml object types describe available methods and their types.
 
 ```ocaml
-val add_one : int -> int
-```
+let read_value x = x#value
 
-Read the arrow as "takes an input and returns a result". This function takes an integer and returns an integer.
+let first_object = object
+  method value = 3
+end
 
-The proposed character conversion has this type:
-
-```ocaml
-val id_of_char : char -> int
-```
-
-It takes a character and returns an integer. For a tokenizer with a fixed vocabulary, the complete functions could have these types:
-
-```ocaml
-val encode : string -> int list
-val decode : int list -> string
-```
-
-The first function converts text into a list of integers. The second function converts a list of integers into text.
-
-An expression such as `add_one "hello"` uses incompatible types. The compiler rejects that expression. However, an encoder could return the wrong integer IDs and still satisfy its declared type.
-
-The type check establishes compatible kinds of values. The round-trip check tests the tokenizer's behavior. Explain both kinds of checks in the report. See [OCaml's values and functions guide](https://ocaml.org/docs/values-and-functions).
-
-**Feature 3: Modules and signatures.**
-
-A module groups related definitions. Those definitions can include types and functions. A signature describes the definitions that other code can access.
-
-For example, a Tokenizer module can contain the vocabulary and conversion functions. Other parts of the program need encoding and decoding. They do not need to manage every internal table.
-
-The earlier teaching example fixes the vocabulary inside its functions. A more general design passes a vocabulary value explicitly. This proposed signature describes that design:
-
-```ocaml
-module type TOKENIZER = sig
-  type t
-  val create : string -> t
-  val encode : t -> string -> int list
-  val decode : t -> int list -> string
+let second_object = object
+  method value = 4
+  method label = "position"
 end
 ```
 
-The name `t` represents the tokenizer's type. The signature does not reveal its internal representation. That makes `t` an abstract type at this interface.
+The function can accept either object. Each object provides the required `value` method. They do not need a shared class declaration.
 
-The `create` function builds a tokenizer from source text. For `encode`, provide the tokenizer and then the input string. The result is a list of token IDs.
+OCaml still checks these object types statically. Structural typing does not mean that type errors always wait until execution. See [Real World OCaml's object chapter](https://dev.realworldocaml.org/objects.html).
 
-The signature describes an interface. It does not implement those functions. The team must still write the implementation.
+Prefer this precise report wording:
 
-This boundary gives each teammate a defined responsibility. Dataset code can request token IDs through the interface. Model code can consume those IDs.
+> OCaml combines nominal typing for ordinary variant and record declarations with structural typing for objects. Separate variant types can prevent accidental exchanges between values. Object types describe the methods that a function requires.
 
-For the report, explain one module boundary and why it helps. Mark Dataset and Model as planned modules if they do not exist yet. See [OCaml's module guide](https://ocaml.org/docs/modules).
+These examples explain a language feature. They do not require the GPT implementation to use objects.
 
-**Connect these ideas to Haskell.**
+**Feature 3: understand a stack frame before tail-call elimination.**
 
-Choose a comparison that your reader can follow through a small example. Explain both the shared idea and the syntax.
+A function call can leave work unfinished. The runtime keeps information that lets the function continue after another call returns.
 
-These expressions apply the same transformation:
+A stack frame holds information for one active call. The call stack holds these frames. Recursive calls can increase the number of active frames.
 
-| Language | Expression | Expected result |
+This example adds the integers from 1 through `n`. Assume that `n` is nonnegative.
+
+```ocaml
+let rec sum n =
+  if n = 0 then 0
+  else n + sum (n - 1)
+```
+
+For `sum 3`, the pending calculations have this shape:
+
+```text
+3 + sum 2
+3 + (2 + sum 1)
+3 + (2 + (1 + sum 0))
+```
+
+Each caller still needs to add a number. The recursive call is not the final operation. The program must return through the callers to finish those additions.
+
+A tail call leaves no computation for the caller after the called function returns. Tail recursion means that recursive calls occur in this position.
+
+```ocaml
+let sum_tail n =
+  let rec loop remaining total =
+    if remaining = 0 then total
+    else loop (remaining - 1) (total + remaining)
+  in
+  loop n 0
+```
+
+The parameter `total` is an accumulator. It holds the sum calculated so far. Each call calculates the next total before it calls `loop`.
+
+```text
+loop 3 0
+loop 2 3
+loop 1 5
+loop 0 6
+result: 6
+```
+
+The caller has no pending addition after the recursive call. OCaml can reuse the frame instead of adding another frame.
+
+This compiler optimization is tail-call elimination, also called tail-call optimization. This loop uses constant call-stack space as `n` increases. Both sum versions still perform a number of additions proportional to `n`.
+
+You write the suitable recursive structure. The compiler handles the stack optimization. It does not generally redesign every recursive algorithm for you.
+
+See [OCaml's recursion guide](https://ocaml.org/docs/loops-recursion) and [Cornell's explanation of tail recursion](https://cs3110.github.io/textbook/chapters/basics/functions.html).
+
+**Keep tail-call elimination separate from memoization.**
+
+Memoization stores a completed result for reuse. A cache is the data structure that stores these results.
+
+For example, a Fibonacci cache can contain the entry `10 -> 55`. A later request for `fib 10` can reuse 55. The program does not need to repeat that calculation.
+
+Tail-call elimination stores no such answer table. Calling `sum_tail 100` twice still runs the loop twice. The optimization removes unnecessary stack frames within each execution.
+
+| Technique | What changes | Main benefit | Main cost or limit |
+| --- | --- | --- | --- |
+| Tail-call elimination | A suitable call reuses or replaces the caller's frame | Less call-stack space | The call must have no pending work in its caller |
+| Memoization | A cache stores results by input | Less repeated computation | The cache needs memory and lookup operations |
+
+The two techniques can coexist. Neither technique replaces the other.
+
+Memoization helps when a program repeats expensive computations with the same inputs. It can add overhead when inputs rarely repeat. A persistent cache also needs a policy for its size and lifetime.
+
+Caching a result must preserve the intended behavior. For example, caching a function that reads a changing sensor can return an outdated value. A cache also skips side effects that a repeated call would otherwise perform.
+
+OCaml can memoize suitable computations. [Cornell's memoization chapter](https://cs3110.github.io/textbook/chapters/ds/memoization.html) shows implementations with arrays and hash tables.
+
+Haskell's laziness does not create a result cache for every function. Call-by-need shares the result of a particular delayed computation. Separately written calls with equal arguments do not automatically share a universal cache.
+
+A delayed computation is often called a thunk. Reusing one thunk differs from storing answers for all inputs to a function. Haskell programs can build explicit memoization structures, as the [Haskell memoization guide](https://www.haskell.org/haskellwiki/Memoization) explains.
+
+Do not connect tail-call elimination to OCaml's ability to mutate state. The optimization depends on the call's position. It does not require a proof that the function always returns the same answer.
+
+**Understand the tradeoffs of tail recursion.**
+
+Tail recursion can keep deep recursive loops from exhausting the call stack. It does not guarantee constant total memory. The function can still allocate lists, arrays, or other objects.
+
+An accumulator can make the code harder to explain. Some algorithms need more extensive changes to become tail recursive. Those changes can introduce separate memory costs.
+
+For example, a tree traversal may need an explicit list of unfinished branches. Removing recursive frames does not remove the need to remember those branches.
+
+Tail-call elimination also removes some call history. A debugger cannot always show the full sequence of eliminated calls in a stack trace.
+
+The benefit therefore concerns stack use and call overhead. It does not guarantee fewer arithmetic operations or faster execution for every program.
+
+**Use Fibonacci to connect these ideas to the demonstration.**
+
+Define `F(0) = 0` and `F(1) = 1`. Each later value is the sum of the previous two values.
+
+A direct recursive implementation follows that definition:
+
+```ocaml
+(* Precondition: n >= 0. *)
+let rec fib_naive n =
+  if n < 2 then n
+  else fib_naive (n - 1) + fib_naive (n - 2)
+```
+
+This implementation repeats work. For example, `fib_naive 5` requests both `fib_naive 4` and `fib_naive 3`. The calculation of `fib_naive 4` also requests `fib_naive 3`.
+
+It also keeps unfinished additions on the stack. Neither recursive call is in tail position because the addition still needs the returned values.
+
+Memoization addresses repeated work by saving answers. A basic memoized recursive version can still retain a growing chain of active calls.
+
+A different Fibonacci algorithm carries only two consecutive values:
+
+```ocaml
+let fib_tail n =
+  if n < 0 then invalid_arg "n must be nonnegative";
+  let rec loop remaining a b =
+    if remaining = 0 then a
+    else loop (remaining - 1) b (a + b)
+  in
+  loop n 0 1
+```
+
+The parameters `a` and `b` hold consecutive Fibonacci values. The parameter `remaining` counts the steps left. Each step shifts `b` into `a` and calculates the next value.
+
+```text
+loop 5 0 1
+loop 4 1 1
+loop 3 1 2
+loop 2 2 3
+loop 1 3 5
+loop 0 5 8
+result: 5
+```
+
+This algorithm calculates each next value once. Tail-call elimination lets the loop reuse its call frame. These are two separate reasons for its efficiency.
+
+The change in algorithm removes repeated Fibonacci calculations. The compiler optimization controls stack growth. Do not credit the entire speed improvement to tail-call elimination.
+
+| Fibonacci implementation | Arithmetic operations for one new input | Call-stack growth | Stored results |
+| --- | --- | --- | --- |
+| Direct recursion | Exponential in `n` | Proportional to `n` | No result cache |
+| Basic recursive memoization | Proportional to `n` | Can remain proportional to `n` | Up to a number of entries proportional to `n` |
+| Two-value tail recursion | Proportional to `n` | Constant with tail-call elimination | Two current Fibonacci values |
+
+These counts treat an arithmetic operation as one step. OCaml's built-in integers have a fixed size and can overflow. Exact large Fibonacci values need arbitrary-precision integers.
+
+Arbitrary-precision integers need more storage as their values increase. Therefore, a fixed number of accumulators does not imply constant total memory for exact large values.
+
+**Prepare a fair comparison with another language.**
+
+Use two experiments. Each experiment should answer one clear question.
+
+First, compare the direct and tail-recursive versions in OCaml. Use small inputs to check correctness. Explain that the two versions use different algorithms.
+
+Second, compare the same accumulator algorithm in OCaml and CPython. CPython does not eliminate tail calls in Python functions. Its [Python 3.14 documentation](https://docs.python.org/3.14/whatsnew/3.14.html) states this explicitly.
+
+The CPython recursive version retains active calls and can reach its recursion limit. Add an iterative Python version as a control. That version can also use constant call-stack space.
+
+This comparison shows an implementation difference for recursive code. It does not establish that every OCaml program uses less memory than every Python program.
+
+For correctness, use inputs such as 0, 1, 2, 10, and 20. The expected results include `F(10) = 55` and `F(20) = 6765`. Record the actual results after execution.
+
+For a large recursion-depth experiment, keep integer behavior comparable. One option is to compute Fibonacci values modulo 1,000,003 in both languages. Replace `a + b` with `(a + b) mod 1_000_003` in OCaml.
+
+The corresponding Python expression is `(a + b) % 1_000_003`. This change bounds the stored numbers. State clearly that this experiment computes a remainder, not the full Fibonacci value.
+
+Do not run the direct recursive version with a huge input. Its repeated calculations can dominate the experiment.
+
+Collect the following evidence:
+
+1. Record each compiler or interpreter version.
+2. Save the exact source code.
+3. Record the command and input.
+4. Capture the actual result or failure.
+5. Explain which operation retains or removes a frame.
+6. Record the measurement method if you report memory usage.
+
+A recursion error alone does not measure a memory ratio. Elapsed time also does not measure memory use. Only claim a measured percentage when your evidence supports it.
+
+The report can combine a screenshot with an analysis of stack growth. It does not need an invented memory benchmark.
+
+**Write the code-progress section from actual evidence.**
+
+Include a compact source excerpt from the Fibonacci demonstration. Include the command and actual output. Explain how the recursive call demonstrates tail position.
+
+State any limits, such as nonnegative inputs and fixed-size integers. Explain whether the experiment uses exact small values or modular arithmetic.
+
+Possible wording after a successful run:
+
+> We implemented two Fibonacci algorithms in OCaml. Our checks produced the expected values for the listed inputs. The accumulator version makes its recursive call in tail position. We also compared its recursive behavior with the same algorithm in CPython.
+
+Use the last sentence only after the comparison runs. Replace broad claims with the exact checks your team completed.
+
+Suggested length: 100–150 words, plus compact code and output.
+
+**Write lessons learned after the examples.**
+
+Draft this section last, as the team proposed. Use the results to identify what the team actually understands.
+
+Possible lessons include these distinctions:
+
+- Strict evaluation determines when argument computations occur.
+- Separate variant types can prevent exchanges between values with different meanings.
+- Object types can express required methods without a shared class.
+- Tail-call elimination reduces stack use.
+- Memoization reduces repeated computation through stored results.
+- Changing an algorithm can matter more than changing a language.
+
+Select two or three lessons. Explain how your examples established them. Avoid presenting untested performance claims as lessons from execution.
+
+Suggested length: 70–100 words.
+
+**Describe the remaining tokenizer and GPT work.**
+
+The report does not need a completed model. It does need a clear account of what remains.
+
+| Task | What the team must do | Completion condition |
 | --- | --- | --- |
-| Haskell | `map (+1) [1, 2, 3]` | `[2, 3, 4]` |
-| OCaml | `List.map (fun x -> x + 1) [1; 2; 3]` | `[2; 3; 4]` |
+| Character tokenizer | Map each character to an integer ID | Encoding and decoding reproduce a sample |
+| Library setup | Install and exercise the numerical library | A small tensor computation and gradient calculation run |
+| Training data | Create input sequences and next-character targets | A small batch contains the expected inputs and targets |
+| Model port | Translate the tutorial's transformer computations | The model produces scores for possible next characters |
+| Training | Use prediction errors to update model weights | Recorded training loss shows improvement |
+| Validation | Measure prediction error on separate text | Recorded validation loss helps assess behavior beyond the training examples |
+| Generation | Repeatedly sample a predicted next character | The program generates and decodes a sequence |
+| Presentation and report | Explain the OCaml design and demonstrate the program | A repeatable demonstration and accurate final materials |
 
-The OCaml expression `fun x -> x + 1` defines an unnamed function. Both examples pass a function to a mapping operation. This explains higher-order functions through familiar code.
+The tokenizer supplies the model's input representation. It does not learn grammar or generate text. The model learns relationships between the tokens during training.
 
-Then explain a difference in evaluation. Evaluation is the process of computing an expression's value. OCaml evaluates ordinary function arguments before the function body uses them. Haskell uses non-strict evaluation, so a function can ignore an argument without evaluating it.
+For the text "hello", an input can be "hell" and its target can be "ello". Each target character follows the corresponding input character.
 
-For example, consider a function that returns its first argument and ignores its second. Give it 7 and a division-by-zero expression. OCaml evaluates the division and raises an exception. Haskell can return 7 without evaluating the ignored expression.
+The transformer must prevent a position from using future target characters. Causal masking enforces this restriction. Keep the tutorial's computation structure during the first port.
 
-Present this as an explanation of evaluation behavior. Capture actual results if you include it as an executed demonstration. Eager evaluation does not guarantee faster execution or predictable training time.
+Byte-pair encoding is an optional tokenizer extension. The character tokenizer is enough for the first model. The existing project estimate assumes that the numerical library setup succeeds.
 
-You can instead compare mutable state if that fits your code better. Mutable state is data that a program can change. OCaml permits direct mutation through references and mutable fields. Haskell commonly uses interfaces such as IO or ST for mutable operations.
+Suggested length: 90–130 words. Describe only the tasks that remain at submission time.
 
-Choose one main difference for the short report. Keep the explanation connected to code the reader can understand.
+**Divide the report preparation among three people.**
 
-**Now assemble the six required report sections.**
-
-Start each section with the idea the reader needs. Then provide an example or evidence. Explain how that evidence relates to your project.
-
-| Assignment requirement | What the reader should understand |
-| --- | --- |
-| Language overview | What OCaml is and which programming styles it supports |
-| PL concepts or features | How at least two or three features work |
-| Connection to class | How an OCaml feature relates to a language or concept from CSEN 171 |
-| Code progress | What the team implemented and actually ran |
-| Lessons learned | What the team understood through its work |
-| Remaining work | Which tasks remain and what each task will accomplish |
-
-**Write the language overview.**
-
-A programming paradigm is a way to organize programs and computation. OCaml supports several paradigms.
-
-| Paradigm | Meaning | Possible project use |
+| Person | Responsibility | Deliverable |
 | --- | --- | --- |
-| Functional | Express computations through functions and values | Convert characters to IDs and compose model operations |
-| Imperative | Describe steps that can change program state | Update model weights and maintain training counters |
-| Object-oriented | Organize behavior and state through objects | A supported language feature that this project may not use |
+| A | Implement and run the Fibonacci examples | Source, commands, versions, and actual output |
+| B | Explain evaluation and typing | Checked explanations, small examples, and the Haskell comparison |
+| C | Assemble the report | Overview, progress status, remaining work, citations, and page layout |
 
-Describe OCaml as functional-first. Explain that it also supports imperative and object-oriented programming. Mention static typing and type inference. Then state how the project uses OCaml.
+Each member should review the tail-call explanation. Write the lessons together after discussing the results.
 
-Suggested length: 90–120 words. Keep the detailed feature explanations for the next section.
+Aim for approximately 700–900 words of prose, plus compact code and references. The assignment's 2–3 page limit controls the final layout. This teaching guide is longer than the submission.
 
-**Write the feature section.**
-
-Select the three explanations above. For each feature, include its meaning, one example, and its role in the project.
-
-Use the tokenizer's actual functions when possible. Describe an unimplemented module design as planned work. Keep type guarantees separate from behavioral checks.
-
-Suggested length: 180–230 words. You can place the main code excerpt in the code-progress section and refer to it here.
-
-**Write the class connection.**
-
-Use the mapping example or another small Haskell comparison. Explain what stays conceptually similar. Then explain the evaluation or mutation difference.
-
-Suggested length: 90–120 words. Avoid a long language comparison table that leaves no space for your code.
-
-**Write the code-progress section.**
-
-State what the program currently does. Give its input and output types. Include the actual code excerpt and recorded output.
-
-Then explain the result. A successful round trip demonstrates that encoding and decoding preserve the tested text. It does not demonstrate model training.
-
-State the example's limits, including its ASCII input and unknown-character behavior. Report library research separately from a successful library installation.
-
-Suggested length: 100–140 words, plus code and output. Add the source filename and run command in a short caption.
-
-**Write the lessons-learned section.**
-
-A lesson explains a change in your understanding. A task list only records actions. Connect an action to what it taught you.
-
-For example, after a successful tokenizer run, you could write:
-
-> We represented text as integer token IDs. The round-trip check showed that our encoder and decoder preserved the test input. This clarified the tokenizer's role before model training.
-
-Use that example only if the team actually completed the described check. Add a specific observation about functions, types, modules, or Haskell.
-
-Other useful observations include a compiler error you understood or a library difference you identified. Explain why each observation affects the implementation.
-
-Suggested length: 90–120 words.
-
-**Write the remaining-work section.**
-
-Explain each next task through its purpose. Avoid an unexplained list of model component names.
-
-| Next task | What the task means | Evidence that it is complete |
-| --- | --- | --- |
-| Establish Torch | Connect OCaml code to the numerical library | A small calculation produces gradients and updates weights |
-| Prepare text batches | Group token sequences into training examples | Inputs and expected next tokens align |
-| Port the transformer | Translate the tutorial's model computations | The model returns scores for possible next tokens |
-| Add training and generation | Update weights, then produce text from predictions | Training loss decreases and generation produces output |
-| Check and present the result | Inspect behavior and prepare a repeatable demonstration | Recorded checks, saved weights, and a clear explanation |
-
-A batch is a group of examples that the program processes together. Each input position needs the character that follows it as its target.
-
-For "hello", the input characters can be `['h'; 'e'; 'l'; 'l']`. The target characters are `['e'; 'l'; 'l'; 'o']`. The model learns to predict each target from the input prefix available at that position.
-
-Loss is a numerical measure of prediction error. Training tries to reduce this value. Validation measures loss on separate text that does not supply training updates. This helps the team assess performance beyond the training examples.
-
-BPE, or byte-pair encoding, is an optional tokenizer extension. It combines frequent adjacent byte sequences into larger tokens. The first character model can work without it.
-
-The project plan estimates about 20–40 total team hours for the checked port and basic course materials. That estimate assumes successful library setup. It is not a measured completion time.
-
-Suggested length: 100–140 words. Select the milestones that remain at submission time.
-
-**Divide the preparation work among three people.**
-
-| Person | Report responsibility | Evidence to collect |
-| --- | --- | --- |
-| A | Implement and explain the tokenizer | Source excerpt, run command, and actual output |
-| B | Explain the language features and Haskell comparison | Short examples with accurate type and behavior explanations |
-| C | Assemble the overview, progress, and remaining work | Current task status, references, and the final page layout |
-
-Replace these labels with team members' names. Ask every member to read the complete report. Check that every progress claim matches the team's work.
-
-**Fit the report into 2–3 pages.**
-
-Aim for approximately 700–900 words of prose, plus compact code, output, and references. This is a planning estimate. The assignment's page limit controls the final layout.
-
-- Page 1 can contain the overview, features, and Haskell comparison.
-- Page 2 can contain the working example and lessons learned.
-- Page 3 can contain remaining work and references, if needed.
-
-The report can use two pages if all content remains readable. Avoid a separate cover page. Add the title, names, course, and date above the report text.
-
-Suggested title: **Exploring OCaml Through a Small GPT Language Model: Mid-Progress Report**.
-
-Use readable code and screenshots. Inspect the exported document before submission. Reduce repetition before reducing the font size.
-
-**Use references that support the explanation.**
-
-Use about three to five relevant references in the submitted report. Place each citation near the claim it supports.
-
-- Cite [Karpathy's GPT source](https://github.com/karpathy/ng-video-lecture/blob/master/gpt.py) for the model tutorial and adapted code.
-- Cite [OCaml's function guide](https://ocaml.org/docs/higher-order-functions) for higher-order functions.
-- Cite [OCaml's module guide](https://ocaml.org/docs/modules) for modules and signatures.
-- Cite [OCaml's String reference](https://ocaml.org/manual/5.4/api/String.html) for byte-oriented string behavior.
-- Cite the [Haskell report](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html) for non-strict evaluation.
-- Cite the [OCaml min-GPT example](https://github.com/janestreet/torch/blob/v0.17.0/examples/min-gpt/mingpt.ml) when discussing existing library examples.
-
-The existing OCaml example shows possible API use. It does not establish that your team's program runs.
+Use a short title, team names, course, and date. Keep code and screenshots readable. Inspect the exported report before submission.
 
 **Check the report before submission.**
 
-- [ ] Explain all six assignment requirements.
-- [ ] Identify OCaml and its main paradigms.
-- [ ] Explain at least two or three PL features through examples.
-- [ ] Include a clear connection to CSEN 171.
-- [ ] Run the small OCaml example.
-- [ ] Include real code and output evidence.
-- [ ] State the example's input limits.
-- [ ] Separate completed work from planned work.
-- [ ] Describe lessons from the team's actual experience.
-- [ ] Explain the purpose of each remaining task.
-- [ ] Credit tutorials and adapted code.
-- [ ] Add the team names and submission date.
-- [ ] Check that the exported document contains 2–3 readable pages.
+- [ ] Address all six assignment requirements.
+- [ ] Explain the three selected PL features.
+- [ ] Use "call-by-need" for the Haskell comparison.
+- [ ] Separate evaluation strategy from purity.
+- [ ] Distinguish nominal declarations from type aliases.
+- [ ] Explain the pending work that prevents a tail call.
+- [ ] Distinguish memoization from tail-call elimination.
+- [ ] Distinguish an algorithm improvement from a compiler optimization.
+- [ ] Include a working OCaml example and actual output.
+- [ ] State the experiment's input and integer limits.
+- [ ] Support any performance claims with measurements or explicit complexity analysis.
+- [ ] Keep planned tokenizer and model work separate from completed work.
+- [ ] Credit tutorials, documentation, and adapted code.
+- [ ] Check that the final document has 2–3 readable pages.
 
-This guide follows the plain-language approach in the [requested STE writing skill](https://github.com/danyuchn/asd-ste100-skill/blob/master/SKILL.md). It uses short sentences and defined technical terms. It does not claim certified ASD-STE100 dictionary compliance.
+This guide follows the [requested STE writing skill](https://github.com/danyuchn/asd-ste100-skill/blob/master/SKILL.md). It uses short sentences and defined technical terms. It does not claim certified ASD-STE100 dictionary compliance.
