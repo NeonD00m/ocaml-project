@@ -108,6 +108,13 @@ let print_sensor (s : < get_reading : unit -> float; .. >) =
 In OCaml, any object with the required methods is valid. You do not need to create artificial abstract base classes or shared interfaces. This structure provides flexibility without sacrificing static type safety.
 
 ---
+# Nominal and Structural Typing Side-by-Side.
+Most languages pick one typing discipline, whereas OCaml uses both seamlessly:
+• Nominal types (records and standard variants) are defined by name, enabling exhaustive pattern matching and zero-overhead runtime representations.
+• Structural types (objects and polymorphic variants) are typed by their shape via row polymorphism. You can pass an object or variant to a function as long as it contains at least the required methods or tags, without needing a shared interface or inheritance hierarchy
+
+---
+---
 
 ### Concept 5: Invariant Verification (Compiler-Enforced Exhaustive Pattern Matching vs. Prolog Dynamic Search)
 
