@@ -10,7 +10,9 @@ Your team selected three language features. Explain evaluation strategy, nominal
 
 The tokenizer and GPT model belong in remaining work until the team implements them. The assignment requires one small working example. That example can demonstrate a language feature before the model works.
 
-This document contains proposed examples and expected behavior. It does not establish that the team ran these examples. Replace expected behavior with actual evidence after execution.
+The [Fibonacci comparison](comparisons/tail_calls/README.md) now includes working OCaml, Haskell, and Java programs. The [recorded results](comparisons/tail_calls/results/RESULTS.md) contain actual runs and memory measurements. The other examples in this guide remain proposed demonstrations.
+
+The comparison passed 36 correctness checks and 12 invalid-input checks. Its 120 measured runs include Java stack-overflow outcomes. Every successful measured result matches an independent calculation. Review these programs before describing what the team learned from them.
 
 | Assignment requirement | Planned content | Evidence to prepare |
 | --- | --- | --- |
@@ -276,17 +278,17 @@ Use two experiments. Each experiment should answer one clear question.
 
 First, compare the direct and tail-recursive versions in OCaml. Use small inputs to check correctness. Explain that the two versions use different algorithms.
 
-Second, compare the same accumulator algorithm in OCaml and CPython. CPython does not eliminate tail calls in Python functions. Its [Python 3.14 documentation](https://docs.python.org/3.14/whatsnew/3.14.html) states this explicitly.
+Second, compare the same accumulator algorithm in OCaml, Haskell, and Java. The implemented comparison uses strict Haskell accumulators. This prevents delayed arithmetic from becoming a separate source of memory growth.
 
-The CPython recursive version retains active calls and can reach its recursion limit. Add an iterative Python version as a control. That version can also use constant call-stack space.
+The Java recursive version retains active calls and can exhaust its stack. The comparison includes an iterative Java version as a control. That version can also use constant call-stack space.
 
-This comparison shows an implementation difference for recursive code. It does not establish that every OCaml program uses less memory than every Python program.
+This comparison shows an implementation difference for recursive code. It does not establish that every OCaml program uses less memory than every Haskell or Java program.
 
 For correctness, use inputs such as 0, 1, 2, 10, and 20. The expected results include `F(10) = 55` and `F(20) = 6765`. Record the actual results after execution.
 
 For a large recursion-depth experiment, keep integer behavior comparable. One option is to compute Fibonacci values modulo 1,000,003 in both languages. Replace `a + b` with `(a + b) mod 1_000_003` in OCaml.
 
-The corresponding Python expression is `(a + b) % 1_000_003`. This change bounds the stored numbers. State clearly that this experiment computes a remainder, not the full Fibonacci value.
+The corresponding Java expression is `(a + b) % 1_000_003L`. This change bounds the stored numbers. State clearly that this experiment computes a remainder, not the full Fibonacci value.
 
 Do not run the direct recursive version with a huge input. Its repeated calculations can dominate the experiment.
 
@@ -311,9 +313,9 @@ State any limits, such as nonnegative inputs and fixed-size integers. Explain wh
 
 Possible wording after a successful run:
 
-> We implemented two Fibonacci algorithms in OCaml. Our checks produced the expected values for the listed inputs. The accumulator version makes its recursive call in tail position. We also compared its recursive behavior with the same algorithm in CPython.
+> We implemented the same tail-recursive Fibonacci calculation in OCaml, Haskell, and Java. We used modular arithmetic to keep the stored values small. OCaml and strict Haskell completed ten million steps with approximately stable process memory. Java's recursive version overflowed its stack under the recorded settings. A Java loop completed the same large input.
 
-Use the last sentence only after the comparison runs. Replace broad claims with the exact checks your team completed.
+This wording describes the recorded comparison. Include the Java stack setting and compiler versions beside the result. Attribute adapted code appropriately. Review the code as a team before claiming a shared understanding.
 
 Suggested length: 100–150 words, plus compact code and output.
 

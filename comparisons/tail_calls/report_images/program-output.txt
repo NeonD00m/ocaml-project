@@ -1,0 +1,11 @@
+$ ./.build/fib_ocaml 10000000
+{"status":"ok","result":666154}
+
+$ ./.build/fib_haskell 10000000
+{"status":"ok","result":666154}
+
+$ java -Xss1m -cp .build Fib tail 10000000
+{"status":"stack_overflow","result":null}
+
+$ java -Xss1m -cp .build Fib loop 10000000
+{"status":"ok","result":666154}

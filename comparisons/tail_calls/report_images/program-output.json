@@ -1,0 +1,56 @@
+{
+  "captured_utc": "2026-11-14T22:54:59.766476+00:00",
+  "working_directory": "/mnt/c/Users/admin/Documents/dev/2026/csen171/project/ocaml-project/comparisons/tail_calls",
+  "runs": [
+    {
+      "language": "OCaml",
+      "command": [
+        "./.build/fib_ocaml",
+        "10000000"
+      ],
+      "stdout": "{\"status\":\"ok\",\"result\":666154}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "language": "Haskell",
+      "command": [
+        "./.build/fib_haskell",
+        "10000000"
+      ],
+      "stdout": "{\"status\":\"ok\",\"result\":666154}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "language": "Java tail recursion",
+      "command": [
+        "java",
+        "-Xss1m",
+        "-cp",
+        ".build",
+        "Fib",
+        "tail",
+        "10000000"
+      ],
+      "stdout": "{\"status\":\"stack_overflow\",\"result\":null}\n",
+      "stderr": "",
+      "exit_code": 2
+    },
+    {
+      "language": "Java loop control",
+      "command": [
+        "java",
+        "-Xss1m",
+        "-cp",
+        ".build",
+        "Fib",
+        "loop",
+        "10000000"
+      ],
+      "stdout": "{\"status\":\"ok\",\"result\":666154}\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ]
+}

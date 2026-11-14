@@ -1,0 +1,121 @@
+variant,n,repetition,status,result,exit_code,peak_rss_kib,elapsed_seconds,user_seconds,system_seconds
+Java loop control,10000,3,ok,502179,0,38920.0,0.03,0.02,0.02
+OCaml tail,0,5,ok,0,0,2972.0,0.0,0.0,0.0
+OCaml tail,0,3,ok,0,0,2880.0,0.0,0.0,0.0
+Haskell strict tail,10000,1,ok,502179,0,4112.0,0.01,0.0,0.0
+Haskell strict tail,0,2,ok,0,0,4136.0,0.01,0.0,0.0
+Haskell strict tail,0,5,ok,0,0,4092.0,0.01,0.0,0.0
+Java loop control,1000000,1,ok,3,0,39112.0,0.03,0.01,0.02
+Java tail,0,2,ok,0,0,38504.0,0.03,0.01,0.02
+Java tail,0,3,ok,0,0,38424.0,0.03,0.01,0.01
+Java loop control,10000,4,ok,502179,0,38852.0,0.03,0.0,0.02
+OCaml tail,10000000,4,ok,666154,0,2928.0,0.03,0.03,0.0
+Haskell strict tail,1000,3,ok,369829,0,4112.0,0.01,0.0,0.0
+Java loop control,10000000,2,ok,666154,0,39448.0,0.05,0.04,0.01
+Java tail,1000000,4,stack_overflow,,2,41596.0,0.03,0.01,0.02
+Java tail,1000000,3,stack_overflow,,2,41492.0,0.03,0.02,0.01
+Haskell strict tail,0,1,ok,0,0,4068.0,0.01,0.0,0.0
+OCaml tail,100000,5,ok,345,0,2748.0,0.0,0.0,0.0
+Java tail,0,5,ok,0,0,38736.0,0.03,0.02,0.01
+Haskell strict tail,100000,4,ok,345,0,4124.0,0.01,0.0,0.0
+Java loop control,0,5,ok,0,0,38552.0,0.05,0.02,0.03
+Haskell strict tail,10000000,2,ok,666154,0,4148.0,0.06,0.03,0.0
+Java tail,10000,2,stack_overflow,,2,41300.0,0.05,0.03,0.02
+Java loop control,100000,4,ok,345,0,39092.0,0.04,0.02,0.02
+Java loop control,100000,2,ok,345,0,38620.0,0.04,0.02,0.01
+Java loop control,1000,3,ok,369829,0,38360.0,0.03,0.02,0.02
+Haskell strict tail,1000000,1,ok,3,0,4028.0,0.02,0.0,0.0
+Java loop control,1000000,5,ok,3,0,39124.0,0.04,0.03,0.01
+Java loop control,10000000,4,ok,666154,0,39312.0,0.07,0.05,0.03
+Haskell strict tail,100000,3,ok,345,0,4172.0,0.02,0.0,0.0
+OCaml tail,1000000,5,ok,3,0,2924.0,0.01,0.0,0.0
+Haskell strict tail,1000,1,ok,369829,0,4088.0,0.01,0.0,0.0
+Haskell strict tail,10000000,4,ok,666154,0,4048.0,0.06,0.03,0.01
+Java loop control,10000000,5,ok,666154,0,39400.0,0.08,0.06,0.04
+Java tail,100000,4,stack_overflow,,2,41436.0,0.04,0.02,0.02
+Haskell strict tail,1000000,5,ok,3,0,4092.0,0.02,0.0,0.0
+OCaml tail,1000000,4,ok,3,0,2872.0,0.01,0.0,0.0
+OCaml tail,0,1,ok,0,0,3008.0,0.0,0.0,0.0
+Java tail,100000,1,stack_overflow,,2,41384.0,0.04,0.03,0.01
+Java tail,1000,4,ok,369829,0,38800.0,0.03,0.01,0.01
+Haskell strict tail,1000000,4,ok,3,0,4248.0,0.01,0.0,0.0
+OCaml tail,10000,5,ok,502179,0,2924.0,0.0,0.0,0.0
+Java loop control,1000000,2,ok,3,0,39480.0,0.03,0.02,0.01
+Java tail,1000000,1,stack_overflow,,2,40980.0,0.04,0.02,0.03
+Java loop control,10000,2,ok,502179,0,38620.0,0.03,0.01,0.02
+Java tail,1000,1,ok,369829,0,38640.0,0.03,0.02,0.01
+Java tail,10000000,1,stack_overflow,,2,41200.0,0.04,0.0,0.03
+Haskell strict tail,1000000,3,ok,3,0,3948.0,0.02,0.01,0.0
+Java loop control,1000,2,ok,369829,0,38560.0,0.03,0.02,0.01
+OCaml tail,100000,4,ok,345,0,2956.0,0.01,0.0,0.0
+Haskell strict tail,0,4,ok,0,0,3976.0,0.01,0.0,0.0
+Haskell strict tail,100000,5,ok,345,0,4180.0,0.01,0.0,0.0
+Haskell strict tail,10000000,3,ok,666154,0,4112.0,0.05,0.04,0.0
+OCaml tail,1000,2,ok,369829,0,3024.0,0.0,0.0,0.0
+OCaml tail,100000,1,ok,345,0,3104.0,0.0,0.0,0.0
+Java loop control,1000,1,ok,369829,0,38572.0,0.03,0.01,0.02
+Java tail,10000000,2,stack_overflow,,2,41244.0,0.03,0.02,0.02
+Java loop control,10000000,1,ok,666154,0,39156.0,0.05,0.04,0.02
+Java tail,1000,3,ok,369829,0,38588.0,0.03,0.02,0.01
+Java tail,10000,4,stack_overflow,,2,41960.0,0.03,0.02,0.01
+Haskell strict tail,1000,2,ok,369829,0,4040.0,0.01,0.0,0.0
+OCaml tail,10000,4,ok,502179,0,2980.0,0.0,0.0,0.0
+Java tail,1000,5,ok,369829,0,38976.0,0.03,0.01,0.03
+Haskell strict tail,100000,1,ok,345,0,4112.0,0.01,0.0,0.0
+Java loop control,1000,4,ok,369829,0,38724.0,0.03,0.0,0.02
+Java tail,1000000,5,stack_overflow,,2,42100.0,0.03,0.03,0.0
+Java tail,1000000,2,stack_overflow,,2,41276.0,0.03,0.01,0.03
+Haskell strict tail,10000,3,ok,502179,0,4112.0,0.01,0.0,0.0
+OCaml tail,100000,3,ok,345,0,2788.0,0.0,0.0,0.0
+Haskell strict tail,10000,2,ok,502179,0,4188.0,0.01,0.0,0.0
+Haskell strict tail,1000,4,ok,369829,0,4124.0,0.01,0.0,0.0
+OCaml tail,0,2,ok,0,0,2872.0,0.0,0.0,0.0
+OCaml tail,1000,1,ok,369829,0,2956.0,0.0,0.0,0.0
+Java tail,10000,5,stack_overflow,,2,41492.0,0.04,0.02,0.02
+OCaml tail,0,4,ok,0,0,2988.0,0.0,0.0,0.0
+Java tail,100000,3,stack_overflow,,2,41852.0,0.03,0.01,0.02
+Java loop control,10000,1,ok,502179,0,38740.0,0.03,0.01,0.02
+Java tail,10000000,4,stack_overflow,,2,41468.0,0.04,0.03,0.01
+OCaml tail,1000000,2,ok,3,0,2952.0,0.01,0.0,0.0
+Haskell strict tail,100000,2,ok,345,0,4172.0,0.01,0.0,0.0
+OCaml tail,1000000,1,ok,3,0,2876.0,0.01,0.0,0.0
+Java loop control,0,2,ok,0,0,38724.0,0.03,0.0,0.02
+OCaml tail,100000,2,ok,345,0,2680.0,0.0,0.0,0.0
+Java tail,10000000,5,stack_overflow,,2,41404.0,0.04,0.03,0.01
+Java tail,10000,1,stack_overflow,,2,41548.0,0.03,0.02,0.02
+OCaml tail,10000,3,ok,502179,0,3008.0,0.0,0.0,0.0
+Java tail,100000,5,stack_overflow,,2,41400.0,0.03,0.01,0.02
+Java tail,0,1,ok,0,0,38776.0,0.02,0.02,0.0
+OCaml tail,10000,1,ok,502179,0,3060.0,0.01,0.0,0.0
+OCaml tail,1000000,3,ok,3,0,2856.0,0.01,0.0,0.0
+Java loop control,100000,3,ok,345,0,38688.0,0.03,0.0,0.03
+Java loop control,1000000,4,ok,3,0,39496.0,0.03,0.01,0.02
+Haskell strict tail,0,3,ok,0,0,4040.0,0.01,0.0,0.0
+Java tail,10000000,3,stack_overflow,,2,41736.0,0.03,0.02,0.02
+Java tail,0,4,ok,0,0,38568.0,0.03,0.01,0.03
+OCaml tail,1000,5,ok,369829,0,2872.0,0.01,0.0,0.0
+Java tail,1000,2,ok,369829,0,38912.0,0.03,0.02,0.01
+Java loop control,100000,5,ok,345,0,38588.0,0.03,0.01,0.02
+OCaml tail,10000000,2,ok,666154,0,2968.0,0.03,0.02,0.0
+Java loop control,10000000,3,ok,666154,0,39460.0,0.05,0.04,0.01
+Java loop control,0,4,ok,0,0,38944.0,0.03,0.02,0.01
+Haskell strict tail,1000,5,ok,369829,0,4040.0,0.01,0.0,0.0
+Java loop control,1000000,3,ok,3,0,39136.0,0.03,0.01,0.02
+Java loop control,0,3,ok,0,0,38592.0,0.04,0.01,0.03
+OCaml tail,10000000,5,ok,666154,0,2952.0,0.04,0.02,0.0
+Haskell strict tail,10000000,5,ok,666154,0,3952.0,0.05,0.03,0.0
+OCaml tail,1000,4,ok,369829,0,2792.0,0.0,0.0,0.0
+OCaml tail,10000,2,ok,502179,0,2700.0,0.0,0.0,0.0
+Java loop control,1000,5,ok,369829,0,38884.0,0.03,0.0,0.02
+Haskell strict tail,10000,4,ok,502179,0,4040.0,0.01,0.0,0.0
+OCaml tail,1000,3,ok,369829,0,2852.0,0.0,0.0,0.0
+Haskell strict tail,1000000,2,ok,3,0,4024.0,0.02,0.0,0.0
+Java loop control,10000,5,ok,502179,0,38944.0,0.03,0.01,0.02
+Haskell strict tail,10000000,1,ok,666154,0,3948.0,0.05,0.04,0.0
+Java loop control,100000,1,ok,345,0,38592.0,0.03,0.01,0.02
+Java loop control,0,1,ok,0,0,38432.0,0.03,0.02,0.0
+Java tail,10000,3,stack_overflow,,2,41748.0,0.03,0.01,0.02
+Haskell strict tail,10000,5,ok,502179,0,3944.0,0.01,0.0,0.0
+Java tail,100000,2,stack_overflow,,2,40848.0,0.03,0.01,0.03
+OCaml tail,10000000,3,ok,666154,0,2968.0,0.04,0.03,0.0
+OCaml tail,10000000,1,ok,666154,0,2868.0,0.03,0.03,0.0
