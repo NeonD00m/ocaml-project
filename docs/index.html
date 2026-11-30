@@ -54,7 +54,10 @@
         </section>
       </div>
       <p id="sample-settings" class="secondary"></p>
-      <p class="secondary">These small models can repeat themselves, get facts wrong, or stop mid-sentence.</p>
+      <div class="model-note">
+        <p>Each of our models has <strong>7.34 million parameters</strong> and trained on about <strong>205 million tokens</strong>, or pieces of text. OpenAI’s original GPT-3 (2020) had 175 billion parameters and trained on 300 billion tokens. That’s about 24,000 times as many parameters and 1,500 times as many training tokens. <a href="https://arxiv.org/pdf/2005.14165#page=8">GPT-3 paper</a></p>
+        <p>At this scale, the models can pick up common phrases and still lose the thread. They continue text one piece at a time, and every guess becomes part of what they read next. That’s how a sentence can start out sounding right and drift off topic or get stuck repeating itself.</p>
+      </div>
       <p class="visually-hidden" id="sample-status" role="status"></p>
     </section>
 

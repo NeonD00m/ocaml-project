@@ -1,4 +1,4 @@
-"""Export matched completions and an inference bundle from the FineWeb-Edu run."""
+"""Export matched completions and optionally bundle the FineWeb-Edu checkpoints."""
 
 import argparse
 from hashlib import sha256
@@ -16,6 +16,10 @@ PROMPTS = (
     ("Solar eclipse", "A solar eclipse occurs when", 42),
     ("Fractions", "To add two fractions with different denominators,", 43),
     ("Planting seeds", "The first step in growing tomatoes from seed is", 44),
+    ("Water cycle", "Water evaporates from the ocean and then", 45),
+    ("Baking bread", "When a loaf of bread rises, the yeast", 46),
+    ("Short story", "One morning, a fox found a key under a tree.", 47),
+    ("The Moon", "We see different phases of the Moon because", 48),
 )
 TAG = "fineweb-edu-4l"
 STEP = "050000"
@@ -62,7 +66,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", required=True, type=Path)
     parser.add_argument("--samples", type=Path, default=ROOT / "docs/assets/samples.js")
-    parser.add_argument("--bundle", required=True, type=Path)
+    parser.add_argument("--bundle", type=Path, help="also create a ZIP of both checkpoints")
     args = parser.parse_args()
     run = args.run.resolve()
     tokenizer = run / "python/tokenizer"
@@ -94,10 +98,11 @@ def main():
                            for name, ext in (("python", "pt"), ("ocaml", "ot"))},
         "examples": rows,
     }
-    write_bundle(args.bundle, dirs, meta, tokenizer)
+    if args.bundle is not None:
+        write_bundle(args.bundle, dirs, meta, tokenizer)
     args.samples.parent.mkdir(parents=True, exist_ok=True)
     args.samples.write_text("window.modelExamples = " + json.dumps(result, indent=2) + ";\n", encoding="utf-8")
-    print(f"Saved {len(rows)} matched examples and {args.bundle.stat().st_size:,} bytes of model files.", flush=True)
+    print(f"Saved {len(rows)} matched examples to {args.samples}.", flush=True)
 
 
 if __name__ == "__main__":

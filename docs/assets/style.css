@@ -91,6 +91,10 @@ button[aria-pressed="true"] { color: white; background: var(--blue-deep); border
 .output-card h3 { border-bottom: 1px solid var(--line); padding: 11px 15px; }
 .continuation { padding: 12px 15px; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .secondary { font-size: 12px; color: var(--secondary); margin: 9px 0 0; }
+.model-note { max-width: 94ch; font-size: 13px; color: var(--secondary); margin-top: 14px; }
+.model-note p { margin: 0 0 8px; }
+.model-note p:last-child { margin-bottom: 0; }
+.model-note strong { color: var(--ink); font-weight: 600; }
 
 .article-preview {
   display: grid;
