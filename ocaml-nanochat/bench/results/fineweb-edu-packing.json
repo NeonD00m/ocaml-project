@@ -1,0 +1,31 @@
+{
+  "batches_per_trial": 3000,
+  "sequences_per_batch": 16,
+  "context_tokens": 256,
+  "source_documents": 8192,
+  "trials": 5,
+  "matched_all_tokens": true,
+  "python_version": "3.12.12",
+  "ocaml_version": "5.3.0",
+  "seconds": {
+    "python": [
+      1.9730322119999926,
+      1.9712918259999697,
+      1.9753758980000384,
+      1.9618813650000106,
+      1.9662762840000028
+    ],
+    "ocaml": [
+      0.115555048,
+      0.118746042,
+      0.11559391,
+      0.116680145,
+      0.116396904
+    ]
+  },
+  "median_seconds": {
+    "python": 1.9712918259999697,
+    "ocaml": 0.116396904
+  },
+  "python_time_over_ocaml_time": 16.935947248218646
+}

@@ -1,0 +1,100 @@
+{
+  "config": {
+    "steps": 3600,
+    "tokens_per_step": 4096,
+    "vocabulary": 4096,
+    "max_characters": 20000000,
+    "document_cap": 10000,
+    "data": "TinyStories pilot"
+  },
+  "runs": {
+    "python": {
+      "tokenizer": {
+        "wall_seconds": 7.8480929050000015,
+        "peak_rss_mib": 680.5625,
+        "stage_seconds": {
+          "corpus_preparation": 0.185422416,
+          "corpus_and_bpe": 0.857642412
+        },
+        "stage_counts": {
+          "corpus_preparation": 1,
+          "corpus_and_bpe": 1
+        }
+      },
+      "model": {
+        "wall_seconds": 130.520606182,
+        "peak_rss_mib": 2184.27734375,
+        "stage_seconds": {
+          "validation": 5.24691636,
+          "checkpoint": 0.360367027
+        },
+        "stage_counts": {
+          "validation": 13,
+          "checkpoint": 1
+        }
+      },
+      "combined_wall_seconds": 138.398814682,
+      "model_step_seconds": 110.66702,
+      "post_warmup_seconds": 107.6665346622467,
+      "final_validation_bpb": 0.7229244706288707,
+      "model_config": {
+        "sequence_len": 256,
+        "vocab_size": 4096,
+        "n_layer": 4,
+        "n_head": 4,
+        "n_kv_head": 4,
+        "n_embd": 256,
+        "window_pattern": "L"
+      }
+    },
+    "ocaml": {
+      "tokenizer": {
+        "wall_seconds": 1.9469020639999997,
+        "peak_rss_mib": 1164.42578125,
+        "stage_seconds": {
+          "corpus_preparation": 0.356261969,
+          "bpe_training": 0.418281794
+        },
+        "stage_counts": {
+          "corpus_preparation": 1,
+          "bpe_training": 1
+        }
+      },
+      "model": {
+        "wall_seconds": 132.897890948,
+        "peak_rss_mib": 2419.69921875,
+        "stage_seconds": {
+          "validation": 5.360092163,
+          "checkpoint": 0.178333044
+        },
+        "stage_counts": {
+          "validation": 13,
+          "checkpoint": 1
+        }
+      },
+      "combined_wall_seconds": 134.8633643,
+      "model_step_seconds": 120.94793,
+      "post_warmup_seconds": 119.14274209999999,
+      "final_validation_bpb": 0.7206725291457825,
+      "model_config": {
+        "n_layer": 4,
+        "n_embd": 256,
+        "n_head": 4,
+        "n_kv_head": 4,
+        "sequence_len": 256,
+        "vocab_size": 4096,
+        "window_pattern": "L"
+      }
+    }
+  },
+  "tokenizer_equivalence": {
+    "vocabulary_size": [
+      4096,
+      4096
+    ],
+    "matching_merge_ranks": true,
+    "matching_special_ids": true,
+    "matching_split_pattern": true
+  },
+  "timing_note": "The original Python tokenizer launcher included an extra attention probe. The model-step and synchronized profile timings use separate timers."
+}

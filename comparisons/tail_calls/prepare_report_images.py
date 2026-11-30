@@ -7,7 +7,6 @@ from pathlib import Path
 import statistics
 import subprocess
 import textwrap
-import zipfile
 
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
@@ -175,10 +174,4 @@ The script needs Pygments, Playwright, Chrome, and the existing compiled program
 It captures browser pages directly and does not edit the resulting images.
 """
 (OUT / "CAPTIONS.md").write_text(captions, encoding="utf-8")
-with zipfile.ZipFile(OUT / "fibonacci_report_screenshots.zip", "w", zipfile.ZIP_DEFLATED) as bundle:
-    for artifact in sorted(OUT.glob("*.png")):
-        bundle.write(artifact, artifact.name)
-    for name in ["CAPTIONS.md", "program-output.txt"]:
-        bundle.write(OUT / name, name)
-print("Saved fibonacci_report_screenshots.zip")
 

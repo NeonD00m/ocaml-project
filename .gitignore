@@ -1,0 +1,37 @@
+# Local editing tools and previews
+/.agents/
+/skills-lock.json
+/reports/
+
+# Local data and benchmarks
+/data/
+/nanochat/dev-ignore/
+/nanochat/eval_bundle/
+/nanochat/report.md
+/ocaml-nanochat/runs/
+/comparisons/tail_calls/report_images/.pages/
+/comparisons/tail_calls/report_images/*.zip
+*.parquet
+*.parquet.part
+*.pkl
+*.pt
+*.pth
+*.ot
+*.safetensors
+
+# Build and runtime output
+.build/
+_build/
+.venv*/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+wandb/
+
+# Local credentials and editor files
+.env
+.env.*
+!.env.example
+/nanochat/CLAUDE.md
+.DS_Store
+Thumbs.db

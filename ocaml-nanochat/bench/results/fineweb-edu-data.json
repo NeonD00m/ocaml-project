@@ -1,0 +1,17 @@
+{
+  "dataset": "HuggingFaceFW/fineweb-edu",
+  "revision": "87f0914",
+  "subset": "sample/10BT",
+  "training_source": "000_00000.parquet",
+  "validation_sources": [
+    "012_00000.parquet",
+    "013_00000.parquet"
+  ],
+  "validation_sample": "first 8192 nonblank documents per source, interleaved and exact-deduplicated",
+  "training_docs": 725898,
+  "validation_docs": 16383,
+  "training_docs_removed_for_exact_validation_overlap": 102,
+  "training_characters": 3451589219,
+  "longest_training_document_characters": 640136,
+  "preparation_wall_seconds": 44.562309002999996
+}

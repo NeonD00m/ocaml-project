@@ -1,0 +1,56 @@
+{
+  "TinyStories": {
+    "python": {
+      "trial_training_seconds": [
+        15.519859790802002,
+        15.402360916137695
+      ],
+      "median_training_seconds": 15.461110353469849,
+      "tokens_per_second": 156039.50459215025,
+      "median_tokenizer_seconds": 3.077323019499995,
+      "median_full_pipeline_seconds": 30.111320778499994,
+      "median_validation_seconds": 1.5929660275,
+      "median_checkpoint_seconds": 0.34227271049999997
+    },
+    "ocaml": {
+      "trial_training_seconds": [
+        16.904777029999998,
+        16.90694488
+      ],
+      "median_training_seconds": 16.905860955,
+      "tokens_per_second": 142704.59259198373,
+      "median_tokenizer_seconds": 1.9566156899999925,
+      "median_full_pipeline_seconds": 24.178950047,
+      "median_validation_seconds": 1.470455051,
+      "median_checkpoint_seconds": 0.1447769405
+    },
+    "python_over_ocaml_throughput": 1.0934441685299734
+  },
+  "FineWeb-Edu": {
+    "python": {
+      "trial_training_seconds": [
+        15.958516120910645,
+        16.060140371322632
+      ],
+      "median_training_seconds": 16.009328246116638,
+      "tokens_per_second": 150696.14183126064,
+      "median_tokenizer_seconds": 2.6068977934999964,
+      "median_full_pipeline_seconds": 29.765195537999993,
+      "median_validation_seconds": 1.6603023234999998,
+      "median_checkpoint_seconds": 0.3498217455
+    },
+    "ocaml": {
+      "trial_training_seconds": [
+        18.653889330000002,
+        18.62230928
+      ],
+      "median_training_seconds": 18.638099305,
+      "tokens_per_second": 129441.52515341477,
+      "median_tokenizer_seconds": 2.119611424999995,
+      "median_full_pipeline_seconds": 27.203367190499996,
+      "median_validation_seconds": 1.764648437,
+      "median_checkpoint_seconds": 0.14537405949999999
+    },
+    "python_over_ocaml_throughput": 1.1642024586210244
+  }
+}

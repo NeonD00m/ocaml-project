@@ -1,0 +1,25 @@
+{
+  "python": {
+    "forward": 6.585148114576593,
+    "backward": 12.92639879166144,
+    "batch": 4.75281031600932,
+    "read_text": 0.23351053471287742,
+    "encode": 2.8699066250005165,
+    "pack": 1.5050044930610005,
+    "optimizer": 5.515023690918497,
+    "gradient_cleanup_and_loss": 0.22862175001452872,
+    "staging_transfer_and_overhead": 0.14438866323492583
+  },
+  "ocaml": {
+    "forward": 6.637463138993056,
+    "backward": 13.598555494791666,
+    "batch": 3.448910181638889,
+    "read_text": 0.20757648724878472,
+    "encode": 2.9399328760416665,
+    "pack": 0.0886635647704861,
+    "optimizer": 5.584690306145833,
+    "gradient_cleanup_and_loss": 0.35451269814236114,
+    "collection": 2.9464157092430554,
+    "staging_transfer_and_overhead": 0.2127372535779517
+  }
+}

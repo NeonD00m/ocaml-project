@@ -1,0 +1,26 @@
+{
+  "steps_each": 50000,
+  "tokens_each": 204800000,
+  "active_training_step_seconds": {
+    "python": 1366.64204,
+    "ocaml": 2149.6684999999998
+  },
+  "ocaml_pause_seconds_approx": 2788,
+  "ac_window": {
+    "first_step": 36001,
+    "last_step": 50000,
+    "training_step_seconds": {
+      "python": 379.27836,
+      "ocaml": 563.1066999999994
+    },
+    "tokens_per_second": {
+      "python": 151192.38545536844,
+      "ocaml": 101835.05186494862
+    }
+  },
+  "validation_bpb": {
+    "python": 1.293767395332173,
+    "ocaml": 1.2897698348936073
+  },
+  "timing_note": "OCaml ran part of the full workload on battery and paused after step 35678. The AC window avoids the pause and the observed low-power stretch. Power was sampled throughout the AC window."
+}

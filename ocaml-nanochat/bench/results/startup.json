@@ -1,0 +1,62 @@
+{
+  "python": {
+    "tokenizer": {
+      "wall": 3.0948798656463623,
+      "entry": 0.12352001667022705,
+      "torch_imported": 1.1004854440689087,
+      "harness_imports_done": 1.8263847827911377,
+      "tokenizer_fit_start": 1.8652702569961548,
+      "tokenizer_fit_complete": 2.609879970550537,
+      "fit": 0.8073163032531738,
+      "torch_import": 0.9608045816421509
+    },
+    "model": {
+      "wall": 8.012733936309814,
+      "entry": 0.1278078556060791,
+      "torch_imported": 1.1012098789215088,
+      "harness_imports_done": 1.8653514385223389,
+      "wandb_import_start": 1.874223232269287,
+      "wandb_import_complete": 2.753139615058899,
+      "trainer_imports_done": 2.829618811607361,
+      "runtime_initialized": 2.852978467941284,
+      "model_create_start": 3.3284307718276978,
+      "meta_model_ready": 5.583530902862549,
+      "model_created": 5.798216342926025,
+      "first_batch_start": 5.8233784437179565,
+      "first_batch_ready": 5.97817325592041,
+      "initial_validation_start": 5.990153551101685,
+      "initial_validation_complete": 7.168100595474243,
+      "ready": 7.1723233461380005,
+      "ready_without_validation": 5.994376301765442,
+      "model_creation": 2.4697855710983276,
+      "first_batch": 0.16100680828094482,
+      "wandb_import": 0.8963497877120972,
+      "meta_model_creation": 2.255100131034851
+    }
+  },
+  "ocaml": {
+    "tokenizer": {
+      "wall": 1.9801560640335083,
+      "entry": 0.8303653001785278,
+      "python_ready": 0.8387037515640259,
+      "tokenizer_fit_start": 0.8397778272628784,
+      "tokenizer_fit_complete": 1.8020373582839966,
+      "fit": 0.9052140712738037
+    },
+    "model": {
+      "wall": 3.615386486053467,
+      "entry": 0.8146984577178955,
+      "runtime_initialized": 1.2707804441452026,
+      "model_create_start": 1.305197834968567,
+      "model_created": 1.7901207208633423,
+      "initial_validation_start": 1.919982671737671,
+      "initial_validation_complete": 3.2039377689361572,
+      "first_batch_start": 3.2067127227783203,
+      "first_batch_ready": 3.334792733192444,
+      "ready": 3.3358482122421265,
+      "ready_without_validation": 2.05189311504364,
+      "model_creation": 0.40578460693359375,
+      "first_batch": 0.13314199447631836
+    }
+  }
+}

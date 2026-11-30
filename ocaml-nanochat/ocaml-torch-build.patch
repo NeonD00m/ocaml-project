@@ -1,0 +1,82 @@
+diff --git a/src/gen_stubs/dune b/src/gen_stubs/dune
+index 80b386e..4141f7e 100644
+--- a/src/gen_stubs/dune
++++ b/src/gen_stubs/dune
+@@ -1,7 +1,6 @@
+ (executables
+  (modes byte exe)
+  (names gen_stubs)
+- (libraries core.command core_unix.command_unix ctypes.stubs torch_bindings
+-   torch_refcounted_bindings)
++ (libraries core.command core_unix.command_unix ctypes.stubs torch_bindings)
+  (preprocess
+   (pps ppx_let ppx_string)))
+diff --git a/src/gen_stubs/gen_stubs.ml b/src/gen_stubs/gen_stubs.ml
+index a3e1e66..c4bb42f 100644
+--- a/src/gen_stubs/gen_stubs.ml
++++ b/src/gen_stubs/gen_stubs.ml
+@@ -1,41 +1,10 @@
+-let run ~refcounted =
++let () =
+   let fmt file = Format.formatter_of_out_channel (open_out file) in
+-  let filename_base =
+-    if refcounted then "torch_refcounted_stubs_generated" else "torch_stubs_generated"
+-  in
+-  let stubs_c_filename = filename_base ^ ".c" in
+-  let stubs_ml_filename = filename_base ^ ".ml" in
+-  let fmt_c = fmt stubs_c_filename in
++  let fmt_c = fmt "torch_stubs_generated.c" in
+   Format.fprintf fmt_c "#include \"torch_api.h\"@.";
+-  Cstubs.write_c
+-    fmt_c
+-    ~prefix:"caml_"
+-    (if refcounted
+-     then (module Torch_refcounted_bindings.C)
+-     else (module Torch_bindings.C));
+-  let fmt_ml = fmt stubs_ml_filename in
++  Cstubs.write_c fmt_c ~prefix:"caml_" (module Torch_bindings.C);
+   Cstubs.write_ml
+-    fmt_ml
++    (fmt "torch_stubs_generated.ml")
+     ~prefix:"caml_"
+-    (if refcounted
+-     then (module Torch_refcounted_bindings.C)
+-     else (module Torch_bindings.C));
++    (module Torch_bindings.C);
+   flush_all ()
+-;;
+-
+-let command =
+-  Command.basic
+-    ~summary:"generate stubs for torch functions"
+-    (let%map_open.Command refcounted =
+-       flag
+-         "refcounted"
+-         (optional_with_default false bool)
+-         ~doc:
+-           "BOOL if set, generated stubs will use the refcounted bindings module and \
+-            output files will be named to indicate they are for the refcounted \
+-            implementation"
+-     in
+-     fun () -> run ~refcounted)
+-;;
+-
+-let () = Command_unix.run command
+diff --git a/src/wrapper_types/dune b/src/wrapper_types/dune
+index 2cfbd6b..9cac722 100644
+--- a/src/wrapper_types/dune
++++ b/src/wrapper_types/dune
+@@ -1,5 +1,6 @@
+ (library
+  (name torch_wrapper_types)
++ (package torch)
+  (libraries ppx_bench.runtime-lib ppx_expect.runtime ppx_module_timer.runtime)
+  (preprocess
+   (pps ppx_jane)))
+diff --git a/src/dune b/src/dune
+new file mode 100644
+index 0000000..71327f7
+--- /dev/null
++++ b/src/dune
+@@ -0,0 +1 @@
++(dirs :standard \ bindings_refcounted wrapper_refcounted torch_refcounted refcounted_tests local_iterators diff_for_review)
