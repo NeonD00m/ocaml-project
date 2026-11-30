@@ -12,7 +12,7 @@ The training program works with rows of equal length. In our project, a batch ho
 
 Documents have different lengths. Suppose a row has eight places left. The packer looks through about 1,000 documents and picks the longest one that fits. In the example below, it picks a five-token document first. The three-token document fills the rest.
 
-![A row has eight open places. A five-token document fills the first five places. A three-token document fills the remaining three.](images/packing-a-row.png)
+![A row has eight open places. A five-token document fills the first five places. A three-token document fills the remaining three.](docs/images/packing-a-row.png)
 
 *The numbers are example document lengths. Each square holds one token.*
 
@@ -28,7 +28,7 @@ The Python training loader checks document lengths in a Python loop. If no docum
 
 We tested short stories from TinyStories and a selection of educational web pages from FineWeb-Edu. For each set, we used the middle time from five runs. We timed the packing work on the computer's main processor after we turned the documents into tokens. We checked all 3,000 batches from each set, including the model inputs and the shifted answers. [TinyStories paper](https://arxiv.org/abs/2305.07759) · [FineWeb-Edu dataset](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu)
 
-![For 3,000 TinyStories batches, Python took 3.253 seconds and OCaml took 0.164 seconds. For FineWeb-Edu, Python took 1.971 seconds and OCaml took 0.116 seconds.](images/packing-times.png)
+![For 3,000 TinyStories batches, Python took 3.253 seconds and OCaml took 0.164 seconds. For FineWeb-Edu, Python took 1.971 seconds and OCaml took 0.116 seconds.](docs/images/packing-times.png)
 
 *Packing the same token lists took about 20 times as long in Python on TinyStories and 17 times as long on FineWeb-Edu.*
 
@@ -42,7 +42,7 @@ We compared the final 14,000 training steps after the laptop returned to wall po
 
 One difference showed up every fourth step. Our OCaml program schedules a memory cleanup on those steps so its Torch library can release references to temporary GPU data. Python's Torch library can reuse that memory when the program drops its last reference.
 
-![In the last 14,000 FineWeb-Edu steps on wall power, Python took about 27 milliseconds per step in both groups. OCaml averaged 29 milliseconds on other steps and 73 milliseconds on every fourth step.](images/training-step-times.png)
+![In the last 14,000 FineWeb-Edu steps on wall power, Python took about 27 milliseconds per step in both groups. OCaml averaged 29 milliseconds on other steps and 73 milliseconds on every fourth step.](docs/images/training-step-times.png)
 
 *These are whole-step times. The fourth-step group includes the scheduled OCaml memory cleanup.*
 

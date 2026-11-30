@@ -16,6 +16,10 @@
     "tokens_per_second": {
       "python": 151192.38545536844,
       "ocaml": 101835.05186494862
+    },
+    "step_group_mean_ms": {
+      "other": { "python": 27.04, "ocaml": 29.36 },
+      "every_fourth": { "python": 27.26, "ocaml": 72.81 }
     }
   },
   "validation_bpb": {

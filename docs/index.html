@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python and OCaml model outputs</title>
+  <meta name="description" content="Compare saved text from two small models trained on FineWeb-Edu, then read how OCaml prepares their batches.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/samples.js" defer></script>
+  <script src="assets/demo.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html">CSEN 171 / model demo</a>
+      <nav aria-label="Site">
+        <a href="#outputs" aria-current="page">Outputs</a>
+        <a href="article.html">Article</a>
+        <a href="https://github.com/NeonD00m/ocaml-project">Source</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Python and OCaml, side by side</h1>
+        <p>Two small models trained on the same FineWeb-Edu data. Choose a prompt to compare what each model wrote next.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Training data</dt><dd>FineWeb-Edu</dd></div>
+        <div><dt>Steps per model</dt><dd>50,000</dd></div>
+        <div><dt>Parameters per model</dt><dd>7.34 million</dd></div>
+      </dl>
+    </section>
+
+    <section class="output-section" id="outputs" aria-labelledby="output-title">
+      <div class="section-heading">
+        <h2 id="output-title">Saved outputs</h2>
+        <div id="prompt-picker" class="prompt-picker" role="group" aria-label="Choose a prompt"></div>
+      </div>
+      <noscript><p>Enable JavaScript to choose and compare the saved prompts.</p></noscript>
+      <div class="prompt">
+        <span>Same prompt for both models</span>
+        <p id="prompt-text">Loading saved examples…</p>
+      </div>
+      <div class="output-grid">
+        <section class="output-card" aria-labelledby="python-title">
+          <h3 id="python-title">Python</h3>
+          <p class="continuation" id="python-output"></p>
+        </section>
+        <section class="output-card ocaml" aria-labelledby="ocaml-title">
+          <h3 id="ocaml-title">OCaml</h3>
+          <p class="continuation" id="ocaml-output"></p>
+        </section>
+      </div>
+      <p id="sample-settings" class="secondary"></p>
+      <p class="secondary">These small models can repeat themselves, get facts wrong, or stop mid-sentence.</p>
+      <p class="visually-hidden" id="sample-status" role="status"></p>
+    </section>
+
+    <section class="article-preview" aria-labelledby="article-title">
+      <div>
+        <h2 id="article-title">How OCaml packed training batches faster</h2>
+        <p>See how both programs fit the same text into rows, then compare the time each one took.</p>
+        <a class="article-link" href="article.html">Read the article <span aria-hidden="true">↗</span></a>
+      </div>
+      <a href="article.html#why-text-needs-packing" aria-label="See the packing diagram in the article">
+        <img src="images/packing-a-row.png" alt="A five-token document and a three-token document fill an eight-token row." width="1360" height="665">
+      </a>
+    </section>
+  </main>
+</body>
+</html>
