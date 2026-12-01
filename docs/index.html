@@ -61,6 +61,23 @@
       <p class="visually-hidden" id="sample-status" role="status"></p>
     </section>
 
+    <section class="live-section" id="live" aria-labelledby="live-title" hidden>
+      <div class="section-heading">
+        <h2 id="live-title">Try the OCaml model live</h2>
+        <span class="live-badge">Running on our server</span>
+      </div>
+      <p class="secondary">Your prompt goes to the OCaml model, served by a small HTTP server written in OCaml. Requests run one at a time, so it may take a few seconds.</p>
+      <form id="live-form" class="live-form">
+        <label class="visually-hidden" for="live-prompt">Prompt</label>
+        <input id="live-prompt" name="prompt" type="text" maxlength="500" required placeholder="Type the start of a sentence…">
+        <button type="submit" id="live-submit">Generate</button>
+      </form>
+      <section class="output-card ocaml live-card" aria-labelledby="live-output-title">
+        <h3 id="live-output-title">OCaml, live</h3>
+        <p class="continuation" id="live-output" aria-live="polite"></p>
+      </section>
+    </section>
+
     <section class="article-preview" aria-labelledby="article-title">
       <div>
         <h2 id="article-title">How OCaml packed training batches faster</h2>

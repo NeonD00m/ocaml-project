@@ -168,15 +168,17 @@ let generate model tokenizer ~prompt ~maximum ~temperature ~top_k ~seed =
 
 (* HTTP API: GET /health, POST /generate {"prompt": "...", "max_tokens": 64, "seed": 42}.
    The model is loaded once and requests are answered one at a time. *)
-let serve model tokenizer ~host ~port ~origin ~default_maximum ~temperature ~top_k =
+let serve model tokenizer ~host ~port ~origin ~default_maximum ~temperature ~top_k ~per_minute ~burst =
   verify_tokenizer model tokenizer;
   let open Server in
+  let generations = limiter ~per_minute ~burst in
   let error status message = status, error_body message in
   serve ~host ~port ~origin (fun (request : request) ->
       match request.meth, request.path with
       | "OPTIONS", _ -> 204, ""
       | "GET", "/health" -> 200, to_string (Object ["ok", Bool true])
       | "POST", "/generate" ->
+          check generations request.client;
           let fields =
             match parse_json request.body with
             | Object fields -> fields
@@ -282,7 +284,10 @@ let run command =
   | "serve" ->
       let host = ref "127.0.0.1" and port = ref 8080 and origin = ref "*" in
       let maximum = ref 64 and temperature = ref 0.7 and top_k = ref 40 in
+      let per_minute = ref 30 and burst = ref 10 in
       parse ([tokenizer_option; checkpoint_option;
+              "--rate-limit", Arg.Set_int per_minute, "generations per minute per caller (default 30, 0 disables)";
+              "--burst", Arg.Set_int burst, "generations a caller may send at once (default 10)";
               "--host", Arg.Set_string host, "address to listen on (default 127.0.0.1)";
               "--port", Arg.Set_int port, "port to listen on (default 8080)";
               "--allow-origin", Arg.Set_string origin, "CORS origin allowed to call the API (default *)";
@@ -293,7 +298,7 @@ let run command =
       let tokenizer_dir = required "--tokenizer" tokenizer and checkpoint = required "--checkpoint" checkpoint in
       let model = load (runtime ()) checkpoint in
       serve model (Tokenizer.load tokenizer_dir) ~host:!host ~port:!port ~origin:!origin
-        ~default_maximum:!maximum ~temperature:!temperature ~top_k:!top_k
+        ~default_maximum:!maximum ~temperature:!temperature ~top_k:!top_k ~per_minute:!per_minute ~burst:!burst
   | _ -> invalid_arg "choose tokenizer, train, evaluate, generate, or serve"
 
 let () =

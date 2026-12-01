@@ -137,3 +137,19 @@ button[aria-pressed="true"] { color: white; background: var(--blue-deep); border
   .site-header nav { gap: 15px; }
   .continuation { font-size: 14px; }
 }
+.live-section { padding: 26px 0 34px; border-top: 1px solid var(--line); }
+.live-badge { font-size: 12px; color: var(--blue-deep); border: 1px solid var(--blue); padding: 3px 8px; }
+.live-form { display: flex; gap: 6px; margin: 15px 0; }
+.live-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  font: 400 13px/1.35 var(--font);
+  color: var(--ink);
+}
+.live-form input:focus { outline: 2px solid var(--blue); outline-offset: -1px; }
+button:disabled { cursor: wait; opacity: 0.6; }
+.live-card .continuation:empty::before { content: "The completion will appear here."; color: var(--secondary); }
+.live-prompt-echo { font-weight: 600; }
