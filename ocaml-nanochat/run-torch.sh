@@ -42,7 +42,7 @@ build="$torch_runtime/build/$build_key"
 mkdir -p -- "$build"
 (
     flock 9
-    for file in python_stubs.c native_cuda.c python.ml model.ml optimizer.ml dataset.ml tokenizer.ml packing.ml batches.ml main.ml; do
+    for file in python_stubs.c native_cuda.c python.ml server.ml model.ml optimizer.ml dataset.ml tokenizer.ml packing.ml batches.ml main.ml; do
         if ! cmp -s -- "$source_dir/$file" "$build/$file"; then cp -- "$source_dir/$file" "$build/$file"; fi
     done
     if ! cmp -s -- "$source_dir/tensor_torch.ml" "$build/tensor.ml"; then

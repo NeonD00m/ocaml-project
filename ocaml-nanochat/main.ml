@@ -131,7 +131,8 @@ let train runtime ~data ~tokenizer_dir ~output ~steps ~batch ~context ~layers ~w
         !elapsed (float (steps * batch * context) /. !elapsed);
       save model output steps !validation)
 
-let generate model tokenizer ~prompt ~maximum ~temperature ~top_k ~seed =
+(* Returns only the continuation; [generate] prints it after the prompt. *)
+let complete model tokenizer ~prompt ~maximum ~temperature ~top_k ~seed =
   verify_tokenizer model tokenizer;
   if maximum < 1 || temperature < 0. || not (Float.is_finite temperature) || top_k < 0 then
     invalid_arg "invalid sampling settings";
@@ -160,7 +161,47 @@ let generate model tokenizer ~prompt ~maximum ~temperature ~top_k ~seed =
     else (loop [@tailcall]) (remaining - 1) (token :: reversed_context) (token :: generated)
   in
   let generated = without_grad (fun () -> loop limit (List.rev prompt_tokens) []) in
-  Printf.printf "%s%s\n%!" prompt (Tokenizer.decode tokenizer generated)
+  Tokenizer.decode tokenizer generated
+
+let generate model tokenizer ~prompt ~maximum ~temperature ~top_k ~seed =
+  Printf.printf "%s%s\n%!" prompt (complete model tokenizer ~prompt ~maximum ~temperature ~top_k ~seed)
+
+(* HTTP API: GET /health, POST /generate {"prompt": "...", "max_tokens": 64, "seed": 42}.
+   The model is loaded once and requests are answered one at a time. *)
+let serve model tokenizer ~host ~port ~origin ~default_maximum ~temperature ~top_k =
+  verify_tokenizer model tokenizer;
+  let open Server in
+  let error status message = status, error_body message in
+  serve ~host ~port ~origin (fun (request : request) ->
+      match request.meth, request.path with
+      | "OPTIONS", _ -> 204, ""
+      | "GET", "/health" -> 200, to_string (Object ["ok", Bool true])
+      | "POST", "/generate" ->
+          let fields =
+            match parse_json request.body with
+            | Object fields -> fields
+            | _ -> raise (Bad_request "expected a JSON object")
+          in
+          let prompt =
+            match List.assoc_opt "prompt" fields with
+            | Some (String p) when p <> "" && String.length p <= 2000 -> p
+            | _ -> raise (Bad_request "prompt must be a non-empty string of at most 2000 bytes")
+          in
+          let int_field name default low high =
+            match List.assoc_opt name fields with
+            | None | Some Null -> default
+            | Some (Number f) when Float.is_integer f && f >= float low && f <= float high -> int_of_float f
+            | _ -> raise (Bad_request (Printf.sprintf "%s must be an integer from %d to %d" name low high))
+          in
+          let maximum = int_field "max_tokens" default_maximum 1 256 in
+          let seed = int_field "seed" 42 0 1_000_000_000 in
+          (match complete model tokenizer ~prompt ~maximum ~temperature ~top_k ~seed with
+           | completion ->
+               200, to_string (Object ["prompt", String prompt; "completion", String completion;
+                                       "seed", Number (float seed)])
+           | exception Invalid_argument message -> error 400 message)
+      | _, ("/health" | "/generate") -> error 405 "method not allowed"
+      | _ -> error 404 "not found")
 
 let required flag value = if !value = "" then invalid_arg ("missing " ^ flag) else !value
 
@@ -238,11 +279,26 @@ let run command =
       let model = load (runtime ()) checkpoint in
       generate model (Tokenizer.load tokenizer_dir) ~prompt:!prompt ~maximum:!maximum
         ~temperature:!temperature ~top_k:!top_k ~seed:!seed
-  | _ -> invalid_arg "choose tokenizer, train, evaluate, or generate"
+  | "serve" ->
+      let host = ref "127.0.0.1" and port = ref 8080 and origin = ref "*" in
+      let maximum = ref 64 and temperature = ref 0.7 and top_k = ref 40 in
+      parse ([tokenizer_option; checkpoint_option;
+              "--host", Arg.Set_string host, "address to listen on (default 127.0.0.1)";
+              "--port", Arg.Set_int port, "port to listen on (default 8080)";
+              "--allow-origin", Arg.Set_string origin, "CORS origin allowed to call the API (default *)";
+              "--max-tokens", Arg.Set_int maximum, "default continuation tokens per request (default 64)";
+              "--temperature", Arg.Set_float temperature, "sampling temperature (0 is greedy)";
+              "--top-k", Arg.Set_int top_k, "retain top k tokens (0 disables filtering)"]
+             @ runtime_options);
+      let tokenizer_dir = required "--tokenizer" tokenizer and checkpoint = required "--checkpoint" checkpoint in
+      let model = load (runtime ()) checkpoint in
+      serve model (Tokenizer.load tokenizer_dir) ~host:!host ~port:!port ~origin:!origin
+        ~default_maximum:!maximum ~temperature:!temperature ~top_k:!top_k
+  | _ -> invalid_arg "choose tokenizer, train, evaluate, generate, or serve"
 
 let () =
   try
-    if Array.length Sys.argv < 2 then invalid_arg "choose tokenizer, train, evaluate, or generate";
+    if Array.length Sys.argv < 2 then invalid_arg "choose tokenizer, train, evaluate, generate, or serve";
     run Sys.argv.(1)
   with
   | Arg.Help message -> print_string message
