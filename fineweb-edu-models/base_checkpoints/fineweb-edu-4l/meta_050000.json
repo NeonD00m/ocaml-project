@@ -1,0 +1,13 @@
+{
+  "step": 50000,
+  "val_bpb": 1.293767395332173,
+  "model_config": {
+    "sequence_len": 256,
+    "vocab_size": 4096,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_kv_head": 4,
+    "n_embd": 256,
+    "window_pattern": "L"
+  }
+}
