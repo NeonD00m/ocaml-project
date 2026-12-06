@@ -1,3 +1,16 @@
+diff --git a/src/config/discover.ml b/src/config/discover.ml
+index 870836e..c4e8a74 100644
+--- a/src/config/discover.ml
++++ b/src/config/discover.ml
+@@ -146,7 +146,7 @@ let () =
+       (cxx_abi_flag :: (torch_flags.cflags @ cuda_flags.cflags));
+     let torch_flags_lib =
+       if Stdlib.( = ) cuda_flags empty_flags
+-      then torch_flags.libs
++      then "-Wl,--no-as-needed" :: torch_flags.libs
+       else "-Wl,--no-as-needed" :: torch_flags.libs
+     in
+     let ocaml_flags =
 diff --git a/src/gen_stubs/dune b/src/gen_stubs/dune
 index 80b386e..4141f7e 100644
 --- a/src/gen_stubs/dune

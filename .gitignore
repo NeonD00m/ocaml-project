@@ -35,3 +35,9 @@ wandb/
 /nanochat/CLAUDE.md
 .DS_Store
 Thumbs.db
+
+# Trained demo models and tokenizer ship with the repository
+!fineweb-edu-models/**/*.pt
+!fineweb-edu-models/**/*.ot
+!fineweb-edu-models/**/*.pkl
+/ocaml-torch-source/
