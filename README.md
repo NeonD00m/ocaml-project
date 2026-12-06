@@ -21,7 +21,7 @@ Start with [the article](article.md) or [the model demo](https://neond00m.github
 | Saved model outputs on the demo page (Python model) | Any CPU | Yes, Apple Silicon | Yes |
 | Saved model outputs on the demo page (OCaml model) | Any CPU | No | Yes |
 | Training throughput and per-stage timings | NVIDIA GPU with CUDA 12.8 | No | Yes |
-| Tail-call memory comparison | Linux with GNU time | With Docker | Yes |
+| Tail-call memory comparison | Linux with GNU time | No | Yes |
 
 Timings depend on the machine. The recorded numbers come from a laptop with an RTX 5070 Laptop GPU, so expect similar ratios rather than identical seconds. Generated text is fixed by the seed and should match exactly.
 
@@ -40,14 +40,19 @@ All commands below run from the repository root.
 2. Restart if asked, then open **Ubuntu** from the Start menu and create a Linux username and password.
 3. If `wsl` opens a different distribution (for example `docker-desktop`), run `wsl --set-default Ubuntu` in PowerShell.
 
-Do everything else inside the Ubuntu terminal. Clone the repository into your Linux home folder (`~`), not under `/mnt/c`. Builds are much faster there.
+Do everything else inside the Ubuntu terminal. Put the project in your Linux home folder (`~`), not under `/mnt/c`. Builds are much faster there. Either clone it (next section), or, if you already have the code as a zip, unzip it there. For example, with the zip in your Windows Downloads folder:
+
+```bash
+sudo apt-get update && sudo apt-get install -y unzip
+unzip /mnt/c/Users/<you>/Downloads/ocaml-project.zip -d ~
+```
 
 ### Linux or WSL
 
 Ubuntu 22.04 or newer:
 
 ```bash
-git clone https://github.com/NeonD00m/ocaml-project.git
+git clone https://github.com/NeonD00m/ocaml-project.git   # skip if you already have the code
 cd ocaml-project
 bash setup/setup-linux.sh
 source setup/env.sh
@@ -67,7 +72,7 @@ It asks for your password once, and the bindings build takes 10–20 minutes. Ru
 Install the Xcode command line tools (`xcode-select --install`) and [Homebrew](https://brew.sh), then:
 
 ```bash
-git clone https://github.com/NeonD00m/ocaml-project.git
+git clone https://github.com/NeonD00m/ocaml-project.git   # skip if you already have the code
 cd ocaml-project
 bash setup/setup-macos.sh
 source setup/env.sh
@@ -158,18 +163,10 @@ run=ocaml-nanochat/runs/tinystories-600
 
 ## 5. Tail-call comparison
 
-**Linux or WSL** (the setup script already installed GHC, the JDK and GNU time):
+This needs Linux or WSL, because it measures memory with GNU time. The setup script already installed GHC, the JDK and GNU time:
 
 ```bash
 bash comparisons/tail_calls/run.sh --output comparisons/tail_calls/.build/my-results
-```
-
-**macOS:** the script needs Linux, so run it in an Ubuntu container with [Docker Desktop](https://www.docker.com/products/docker-desktop/):
-
-```bash
-docker run --rm -v "$PWD":/work -w /work ubuntu:24.04 bash -c \
-  "apt-get update && apt-get install -y python3 ocaml-nox ghc default-jdk-headless time \
-   && bash comparisons/tail_calls/run.sh --output comparisons/tail_calls/.build/my-results"
 ```
 
 Results go to `my-results/RESULTS.md`. Compare them with the [recorded results](comparisons/tail_calls/results/RESULTS.md): OCaml and Haskell keep about the same memory up to n = 10,000,000, while recursive Java overflows its stack at n = 10,000. Add `--repeats 1 --sizes 0 1000 10000 1000000` for a quick run.
